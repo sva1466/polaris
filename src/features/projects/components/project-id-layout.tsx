@@ -1,7 +1,8 @@
 "use client";
 
 import { Allotment } from "allotment";
-import "allotment/dist/style.css";
+
+import { ConversationSidebar } from "@/features/conversations/components/conversation-sidebar";
 
 import { Navbar } from "./navbar";
 import { Id } from "../../../../convex/_generated/dataModel";
@@ -25,7 +26,8 @@ export const ProjectIdLayout = ({
                 <Allotment
                     className="flex-1"
                     defaultSizes={[
-                        DEFAULT_CONVERSATION_SIDEBAR_WIDTH, DEFAULT_MAIN_SIZE
+                        DEFAULT_CONVERSATION_SIDEBAR_WIDTH, 
+                        DEFAULT_MAIN_SIZE
                     ]}
                 >
                     <Allotment.Pane
@@ -34,7 +36,7 @@ export const ProjectIdLayout = ({
                         maxSize={MAX_SIDEBAR_WIDTH}
                         preferredSize={DEFAULT_CONVERSATION_SIDEBAR_WIDTH}
                     >
-                        <div>Conversation Sidebar</div>
+                        <ConversationSidebar projectId={projectId}/>
                     </Allotment.Pane>
                     <Allotment.Pane>
                         {children}
